@@ -95,11 +95,12 @@ class ProjectConfig(BaseModel):
         if not (target.name.startswith("test_") and target.suffix == ".py"):
             raise ValueError(f"Test filename must match 'test_*.py', got {target.name!r}")
         if target.exists():
-            tracked = subprocess.run(
+            check = subprocess.run(
                 ["git", "ls-files", "--error-unmatch", rel],
-                cwd=root, capture_output=True,
-            ).returncode == 0
-            if tracked:
+                cwd=root, capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"},
+            )
+            own_untracked_file = check.returncode != 0 and "did not match" in check.stderr
+            if not own_untracked_file:  # tracked, or no git repo / git error -> refuse (fail closed)
                 raise FileExistsError(f"Refusing to overwrite existing test file: {relative_path}")
         return target
 

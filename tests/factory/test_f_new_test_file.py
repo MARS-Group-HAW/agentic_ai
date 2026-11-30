@@ -204,8 +204,6 @@ def test_f_base_rejects_a_test_file_from_the_agent(f_base, product, tmp_path) ->
     assert snapshot(product) == before
 
 
-@pytest.mark.xfail(strict=True, reason="F-NEW (2dfb558) refuses any existing file, also the agent's own new test "
-                   "from round 0 (FileExistsError -> rejected)")
 def test_f_new_agent_may_rewrite_its_own_new_test_in_a_later_round(f_new, product, tmp_path) -> None:
     first = implement(f_new, FakeLLM(reply(STUB, TEST_PATH, AGENT_TEST)), tmp_path)
     second = implement(f_new, FakeLLM(reply(WITH_NOTE, TEST_PATH, AGENT_TEST + "\n# refined\n")), tmp_path,
@@ -265,8 +263,6 @@ def test_f_new_red_agent_test_triggers_correction_then_release(f_new, product, t
     assert (product / TEST_PATH).is_file()
 
 
-@pytest.mark.xfail(strict=True, reason="F-NEW (2dfb558) refuses any existing file, so a correction round that "
-                   "resends its own test is rejected")
 def test_f_new_correction_round_may_resend_its_own_test(f_new, product, tmp_path) -> None:
     llm = FakeLLM(reply(STUB, TEST_PATH, AGENT_TEST),          # round 0: test written, note forgotten
                   reply(WITH_NOTE, TEST_PATH, AGENT_TEST))     # round 1: note added, test resent
