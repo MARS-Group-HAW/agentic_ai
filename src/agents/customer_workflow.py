@@ -538,7 +538,10 @@ def run_customer_workflow(
         "history": state.get("history", []),
         "errors": state.get("errors", []),
         "target_file": cfg.target_file,
+        "allowed_test_paths": cfg.allowed_test_paths,
         "final_artifact_sha256": state.get("implementation", {}).get("artifact_sha256"),
+        "generated_test_file": state.get("implementation", {}).get("test_file"),
+        "generated_test_sha256": state.get("implementation", {}).get("test_sha256"),
         "criteria_product_check": criteria_status(
             state.get("qa"),
             product_ac_tests(cfg),
