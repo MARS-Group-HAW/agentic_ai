@@ -7,7 +7,7 @@ Complete the HansePack quotation calculator for the original HP-V1 rules (HP-AC0
 | Task | Person | What |
 | ---- | ----- | ---- |
 | 1 | Daniil| Customer task E06/E09/E10 (input validation + CLI) through the Factory: `--verify-only` run `fd84928a-9334-4377-adb2-ddcf46c82f9b` (`released`), `quotation/pricing.py` (`c8d80e3`), human decision (`Daniil`, `approved`) |
-| 1 | Caitlin | Web UI attempts through the Factory: runs `7272cdc6` (web_slots, no target file) and `fbc26776` (python_module, write outside `quotation/` refused) – both `not_released`, branch `createWebsite2Run`; UI template `5d3ab42` (later replaced) |
+| 1 | Caitlin | Web UI attempts through the Factory: runs `fbc26776` (python_module, write outside `quotation/` refused), `7272cdc6` (web_slots, no target file) and `b51d07a6` (web_slots, `ValueError`, aborted before the gate) – all `not_released`, made on branch `createWebsite2Run`, run data now in `runs/website-02/` on `main`; UI template `5d3ab42` (later replaced) |
 | 1 | Fatih | Customer task "JSON export" through the Factory: export stub + config `projects/quotation-02-export.json` + brief `brief-t7-export.md` (product PR #10, Factory PR #62), real run `d9c8a2eb` (1 correction round after human feedback, `released`), result product PR #12 (`3ef8387`), evidence Factory PR #63 |
 | 1 | Fatih | Small web UI `quotation/web.py` (human-written, standard library `http.server`) + `tests/test_web.py` + README start command (product PR #10) |
 | 1 | Francisco | Human gate of the export run: round 0 `changes_requested` with concrete feedback, round 1 `approved` incl. UI/export review |
@@ -26,9 +26,11 @@ Merged without a second review: Factory PR #58 (self-merged by Daniil), product 
 
 | | Repository | From | To |
 |---|---|---|---|
-| Factory | https://github.com/cait33/agentic_ai | `3269bdd` (end of S6) | TODO (merge commit of the final S7 evidence PR) |
+| Factory | https://github.com/cait33/agentic_ai | `3269bdd` (end of S6) | `d1fe574` (S7 submission state, 23 Nov 19:03 local = last S7 commit on `main`; final S7 evidence PR #68 merged as `fe30bd8`, then hours update `d1fe574`) |
 | HansePack product | https://github.com/franciscotbatista99/client-02-quotation | `910ec24` (end of S6) | `3ef8387` (release candidate HP-AC01–07) |
 | Nordwerk product (frozen) | https://github.com/franciscotbatista99/client-01-website | tag `v1.0` → `f1575ad` | unchanged |
+
+Feedback correction (30 Nov, see the end of this file): made directly on `main`. A commit cannot contain its own hash, so the commit that contains this correction is recorded in the submission message.
 
 Release candidate = Q-BASE: tag [`Q-BASE`](https://github.com/franciscotbatista99/client-02-quotation/tree/Q-BASE) → product `3ef8387`. F-BASE: tag [`F-BASE`](https://github.com/cait33/agentic_ai/tree/F-BASE) → Factory `9a6e0ca` (merge of the R-02 setup PR, no change under `src/`).
 
@@ -43,7 +45,11 @@ Release candidate = Q-BASE: tag [`Q-BASE`](https://github.com/franciscotbatista9
   - 1–3 lines (article + quantity), "Berechnen", table with all line values and totals, "JSON herunterladen", net notice "Nettobeträge – Lehrprojekt, kein verbindliches Angebot"
   - no validation in the page: every entered value goes unchanged to `calculate_quote`; invalid input comes back as HTTP 422 with the Python error text and no quote
   - `POST /api/quote` returns exactly `quote_to_json(calculate_quote(...))`; the page renders the table from that text and the download saves the same text → display and export cannot differ
-  - Earlier Factory attempts for the UI (Caitlin) failed and stay visible as failed runs: `7272cdc6` (web_slots, target file missing) and `fbc26776` (python_module, write to `site/index.html` refused) – branch `createWebsite2Run`, TODO merge
+  - Earlier Factory attempts for the UI (Caitlin, project config `projects/website-02.json`, product input `c8d80e3`) failed and stay visible as failed runs in `runs/website-02/` (copied unchanged from branch `createWebsite2Run` to `main` with the feedback correction):
+    - `fbc26776` (11:26–11:30 UTC, python_module): PO agent 1 LLM call (1647 in / 634 out tokens, 1.81 credits), implementer `PermissionError` (write to `site/index.html` outside `quotation/` refused) before any LLM call; gate Caitlin `escalate_to_human`, `not_released`
+    - `7272cdc6` (11:31–11:32 UTC, web_slots): PO cache hit (from `fbc26776`), implementer `FileNotFoundError` (`site/index.html` missing) before any LLM call; gate Caitlin `escalate_to_human`, `not_released`
+    - `b51d07a6` (11:32 UTC, web_slots): PO cache hit, implementer `ValueError` before any LLM call; run aborted before the gate (no manifest / review file), not released
+    - together 1 LLM call / 1.81 credits (see Cost)
 - **JSON export** `quotation/export.py` – **written by the Factory agent** (run below): `quote_to_json(quote)` copies the customer fields unchanged (per line SKU, quantity, unit price, list amount, discount %, discount, line net; goods net, shipping, total, currency, `rule_version`), integer cents, `json.dumps(…, ensure_ascii=False, indent=2)`.
 
 ### Factory run: input validation E06/E09/E10
@@ -193,36 +199,36 @@ Factory development and the R-02 experiment are recorded separately from custome
 | Customer delivery `CUST-002`: product checks Q01–Q14 / E01–E10 + export test (product PR #9) | Fatih | 0.25 h                                                    | 25.00   |
 | Customer delivery `CUST-002`: web UI (human-written), export stub, UI tests, README, export task config + brief (product PR #10, Factory PR #62) | Fatih | 0.4 h                                                     | 40.00   |
 | Customer delivery `CUST-002`: export run operation, result PR #12, record-result, candidate checks, fresh checkout (Factory PR #63) | Fatih | 0.2 h                                                     | 20.00   |
-| Customer delivery `CUST-002`: time tracking, plan, this index | Rafael | TODO h                                                    | TODO    |
-| Review `CUST-002`: human UI/export review | TODO | TODO h                                                    | TODO    |
-| Review `CUST-002`: human gate (task run, fault run, correction run) | Francisco | TODO h                                                    | TODO    |
+| Customer delivery `CUST-002`: evidence index skeleton (`df169ef`, `04b6e2b`, 11:42–11:50 local) | Francisco | 0.15 h | 15.00 |
+| Review `CUST-002`: review + merge product PR #10 and Factory PR #62 (13:41–13:44 local); human gate export run `d9c8a2eb` round 0 + round 1 incl. UI/export review (13:48–13:53 local, Factory-measured gate wait 283 s) | Francisco | 0.2 h | 20.00 |
 | Factory development `FACTORY-S7`: gate tests passed/blocked (mocked LLM, PR #59) | Fatih | 0.25 h                                                    | 25.00   |
-| Factory development `FACTORY-S7`: gate tests passed/blocked (mocked LLM) | Francisco | TODO h                                                    | TODO    |
+| Factory development `FACTORY-S7`: review + merge gate tests PR #59 (13:13–13:17 local) | Francisco | 0.05 h | 5.00 |
 | Factory development `FACTORY-S7`: fault case (fault branch, fault + correction runs, PR #60) | Fatih | 0.2 h                                                     | 20.00   |
-| Factory development `FACTORY-S7`: fault case (fault branch, fault + correction runs) | Francisco | TODO h                                                    | TODO    |
+| Factory development `FACTORY-S7`: fault case pair session with Fatih, gate fault run `991c4f06` (12:19 UTC) + correction run `bcae3e2c` (12:20 UTC), merge PR #60 (13:17–13:23 local) | Francisco | 0.1 h | 10.00 |
 | R-02 baseline (separate): review + merge of setup PR, F-BASE tag, time tracking, evidence | Rafael | 0.8 h | 80.00 |
-| R-02 baseline (separate): Q-BASE tag, setup PR, worktree, run operation, gate review, rework, evaluation | Francisco | 1.2 h | 120.00 |
+| R-02 baseline (separate): Q-BASE tag, setup PR, worktree, run operation, gate review, rework, evaluation | Francisco | 0.7 h | 70.00 |
 | Agents `CUST-002`: export run `d9c8a2eb` (incl. failed round 0) | – | 4 LLM calls                                               | 5.60    |
-| Agents `CUST-002`: failed UI runs `7272cdc6` + `fbc26776` (Caitlin, branch `createWebsite2Run`) | – | 1 LLM call                                                | 1.81    |
-| Agents `CUST-002`: validation `c8d80e3` | – | unknown (no run evidence)                                 | unknown |
+| Agents `CUST-002`: failed UI runs `fbc26776` + `7272cdc6` + `b51d07a6` (Caitlin, `runs/website-02/`); implementer failed before any LLM call in all 3 | – | 1 LLM call (PO in `fbc26776`) | 1.81 |
+| Agents `CUST-002`: validation `c8d80e3` – code written by hand (Daniil, no agent cost), checked by `--verify-only` run `fd84928a` | – | 0 LLM calls (QA pytest only) | 0.01 |
 | Agents `FACTORY-S7`: fault run `991c4f06` + correction run `bcae3e2c` | – | 1 LLM call                                                | 1.59    |
 | Agents R-02: run 01b79f0c (1 full run, no failed runs) | – | 2 LLM calls | 3.85 |
-| Agents: test runs not in the repository | – | unknown                                                   | unknown |
+| Agents: further S7 runs | – | none – the 8 runs above are all run directories from 23 Nov on all Factory branches (checked 30 Nov) | 0.00 |
 | CI | – | 28 Factory CI runs on 23 Nov (CI up to #155, 0 failed); product repo has no CI workflow | 28.00 |
+| **Total S7** | 5 people | **5.55 h human + 8 agent runs (8 LLM calls) + 28 CI runs** | **595.86** |
 
-Unknown values are marked `unknown`, not 0.
+Rafael's time tracking for S7 is booked under R-02 (0.8 h, "time tracking, evidence"); there is no separate `CUST-002` row for it. Every value in this table is now measured; there are no open placeholders.
 
 ### Plan
 
 | Session | Planned scope | Budget (credits) |
 |---|---|---|
-| S7 | HP-AC03 (Q01–Q14), HP-AC04 (E01–E10), HP-AC05 web UI, HP-AC06 JSON export, HP-AC07 release candidate | 1600 (team planning from S6: 5 people × ≈ 3 h = 1500 + ≈ 25 agent runs à ≈ 4 credits) · **actual ≈ 594 (lower bound, see below)** |
+| S7 | HP-AC03 (Q01–Q14), HP-AC04 (E01–E10), HP-AC05 web UI, HP-AC06 JSON export, HP-AC07 release candidate | 1600 (team planning from S6: 5 people × ≈ 3 h = 1500 + ≈ 25 agent runs à ≈ 4 credits) · **actual 595.86** |
 | S8 (reserve) | CR-02 / HP-V2 shipping rule (HP-AC08), HP-AC09 release, Factory change + R-02 repeat | 600 reserve |
 
 Budgets are a team planning proposal, not agreed with the instructor yet.
 
-Actual S7 effort (from `costs/usage.csv`, 23 Nov): **5.55 h human (555.00) + 11.04 agent credits + 28 CI runs (28.00) = 594.04 credits** (`CUST-002` 315.60, `FACTORY-S7` 74.59, `R-02` 203.85). Human hours: Daniil 1.5, Fatih 1.3, Francisco 1.2, Rafael 0.8, Caitlin 0.75. Lower bound: Francisco's gate/fault-case hours, Rafael's CUST-002 time-tracking hours and the agent credits of the failed UI runs `7272cdc6` + `fbc26776` (1.81) are not in `usage.csv`.
-Plan deviations: R-02 was planned for 13:30–14:15. Setup and tags ran ≈ 14:05–14:55, the run 14:57–15:06, evaluation and rework until ≈ 15:30 – after the 15:00 deadline. The R-02 check was fixed after the run (CRLF, see section 4). Second R-02 run not done (time). Further deviations: actual ≈ 594 of 1600 planned credits – far fewer human hours recorded than planned (5.55 h vs. ≈ 15 h) and only 4 agent runs recorded instead of ≈ 25; web UI written by a human after two failed Factory attempts (`7272cdc6`, `fbc26776`); E06/E09/E10 validation written by hand and only verified by the Factory (`--verify-only`); the export run needed one human feedback round.
+Actual S7 effort (from `costs/usage.csv`, all rows dated 23 Nov): **5.55 h human (555.00) + 12.86 agent credits + 28 CI runs (28.00) = 595.86 credits** (`CUST-002` 352.42, `FACTORY-S7` 89.59, `R-02` 153.85). Human hours: Daniil 1.5, Fatih 1.3, Francisco 1.2, Rafael 0.8, Caitlin 0.75. Agent credits by run: `d9c8a2eb` 5.60, `01b79f0c` 3.85, `fbc26776` 1.81, `991c4f06` 1.58, `fd84928a` 0.01, `bcae3e2c` 0.01, `7272cdc6` + `b51d07a6` < 0.01. This is the complete S7 delivery cost; the submitted value of 594.04 booked all of Francisco's 1.2 h under R-02 (now split by activity) and missed 1.82 agent credits (failed UI runs + verify-only run `fd84928a`).
+Plan deviations: R-02 was planned for 13:30–14:15. Setup and tags ran ≈ 14:05–14:55, the run 14:57–15:06, evaluation and rework until ≈ 15:30 – after the 15:00 deadline. The R-02 check was fixed after the run (CRLF, see section 4). Second R-02 run not done (time). Further deviations: actual 595.86 of 1600 planned credits – far fewer human hours than planned (5.55 h vs. ≈ 15 h) and 8 agent runs instead of ≈ 25 (4 released, the intended fault run `991c4f06` not released, 3 failed UI attempts); web UI written by a human after three failed Factory attempts (`fbc26776`, `7272cdc6`, `b51d07a6`); E06/E09/E10 validation written by hand and only verified by the Factory (`--verify-only`); the export run needed one human feedback round.
 
 ## Bottleneck and hypothesis
 
@@ -244,3 +250,13 @@ Plan deviations: R-02 was planned for 13:30–14:15. Setup and tags ran ≈ 14:0
 1. S8 customer change CR-02 / HP-V2 through the Factory: shipping 1500 cent below 40 000 cent goods net after discount, free from exactly 40 000. Regression of all Q01–Q14 under HP-V2 and E01–E10 (line values and discounts unchanged), human review of Q06/Q10/Q11, versioned release (HP-AC08, HP-AC09).
 2. S8 Factory experiment: implement exactly one small change (F-NEW) for the bottleneck above. Repeat R-02 from a fresh isolated copy of the same HP-V1 Q-BASE, with the same model, settings and checks and no reuse of baseline output, patches or caches. Compare with this baseline and decide keep / adapt / revert.
 3. S8 handover and economic review: hand over startup, tests and rule description to the customer; reconcile S6–S8 cost totals; show with evidence what was reused from Nordwerk, what stayed customer-specific and which Factory investment we keep for a third customer.
+
+## Corrections after feedback (30 Nov)
+
+Feedback: several human review activities were still open placeholders, failed UI agent attempts were not fully costed, the final Factory commit reference was missing, and 594.04 credits were only a lower bound.
+
+- **Final commit reference:** Factory "To" = `d1fe574` (S7 submission state). The commit that contains this correction is recorded in the submission message.
+- **Open human review rows closed:** Francisco's 1.2 h were all booked under R-02; they are now split by activity, so his total stays 1.2 h: R-02 0.7 h, plus 0.5 h for the review/gate rows. The split comes from commit times (Factory + product) and the gate times in the run manifests: index skeleton 0.15 h, PR #10/#62 review + export gate incl. UI review 0.2 h, PR #59 review 0.05 h, fault case pair session + 2 gates + PR #60 0.1 h. The fault/correction run gates moved from `CUST-002` review to `FACTORY-S7`, the same category as their agent credits. Rafael's open placeholder row was removed because that time is already in his R-02 entry.
+- **Failed UI runs fully costed:** evidence of `fbc26776`, `7272cdc6` and the previously unlisted `b51d07a6` copied unchanged from branch `createWebsite2Run` into `runs/website-02/` (+ `projects/website-02.json`). All 3 runs are now in `costs/usage.csv` (1.81 credits).
+- **Verify-only run `fd84928a`** (validation E06/E09/E10) is now in `costs/usage.csv` (0.01 credits) instead of being marked as not known.
+- **Total:** 594.04 → **595.86 credits** (human hours unchanged at 5.55 h, +1.82 agent). No open placeholders are left in this file.
