@@ -1,0 +1,21 @@
+{
+  "task_id": "R-02",
+  "workflow_id": "2462738c-c221-4ede-a0c6-ac785233e664",
+  "run_id": "2462738c-c221-4ede-a0c6-ac785233e664",
+  "round": 0,
+  "reviewer": "Daniil",
+  "decision": "changes_requested",
+  "comment": "calculation_note is set correctly, but no new test file was created under tests/. Please return a single new test file under tests/ (e.g. tests/test_r02_calculation_note.py) testing calculation_note while keeping existing tests and fields intact.",
+  "visually_checked": true,
+  "reviewed_file": "quotation/export.py",
+  "reviewed_artifact_sha256": "c8729467fad5adf8f64b8bf101dfd250fc9e121c00f7f8aded84a4e36af25bd6",
+  "tested_source_commit": "3ef83876d663b4ffb7222655c54fe7e4271973c2",
+  "agent_recommendation": "approved",
+  "current_artifact_sha256": "c8729467fad5adf8f64b8bf101dfd250fc9e121c00f7f8aded84a4e36af25bd6",
+  "release_status": "not_released",
+  "release_blockers": [
+    "human decision: changes_requested"
+  ],
+  "identity_assurance": "self_declared_course_review",
+  "decided_at_utc": "2026-11-30T11:10:44.402328+00:00"
+}

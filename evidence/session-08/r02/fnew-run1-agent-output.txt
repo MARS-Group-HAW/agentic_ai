@@ -1,0 +1,186 @@
+# R-02 evaluation – fnew-run1-agent-output
+checked_at_utc: 2026-11-30T11:23:15.559305+00:00
+python: 3.12.10
+factory_commit: d1fe5743661cf9cdb3fd69a96cccb9700edb20c2
+factory_dirty: True
+product_path: C:\Germany_Uni\Agentic_AI_Projekt\hp-r02-fnew-run1
+product_commit: 3ef83876d663b4ffb7222655c54fe7e4271973c2
+product_branch: 
+q_base: 3ef83876d663b4ffb7222655c54fe7e4271973c2
+product_git_status_porcelain: M quotation/export.py
+files changed since Q-BASE (committed + working tree):
+quotation/export.py | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+## Summary
+{
+  "label": "fnew-run1-agent-output",
+  "product_tests": {
+    "returncode": 0,
+    "passed": 153
+  },
+  "acceptance_tests": {
+    "returncode": 1,
+    "failed": 1,
+    "passed": 61
+  },
+  "criteria": {
+    "R02-1": "passed",
+    "R02-2": "passed",
+    "R02-3": "passed",
+    "R02-4": "passed",
+    "R02-5": "passed",
+    "R02-6": "passed",
+    "R02-7": "failed",
+    "R02-8": "passed"
+  },
+  "r02_complete": false,
+  "factory_run": {
+    "run_id": "2462738c-c221-4ede-a0c6-ac785233e664",
+    "factory_input_commit": "d1fe5743661cf9cdb3fd69a96cccb9700edb20c2",
+    "factory_dirty_at_start": true,
+    "product_input_commit": "3ef83876d663b4ffb7222655c54fe7e4271973c2",
+    "product_dirty_at_start": false,
+    "product_result_commit": null,
+    "llm": "ollama qwen3:4b {'temperature': 0.0, 'json_mode': True, 'reasoning': False, 'max_output_tokens_implementer': 3072}",
+    "po_cache": {
+      "enabled": false,
+      "hit": false,
+      "key": null
+    },
+    "steps": [
+      "requirements",
+      "implementation",
+      "qa",
+      "human_gate",
+      "implementation",
+      "qa",
+      "human_gate"
+    ],
+    "history": [
+      {
+        "round": 0,
+        "artifact_sha256": "c8729467fad5adf8f64b8bf101dfd250fc9e121c00f7f8aded84a4e36af25bd6",
+        "qa_verdict": "approved",
+        "tests_passed": 153,
+        "tests_failed": 0
+      },
+      {
+        "round": 1,
+        "artifact_sha256": "0903052a4e3d9aebadab93c7a6af7e6c7ef33033c9bcf4e0add47a77199b658a",
+        "qa_verdict": "approved",
+        "tests_passed": 153,
+        "tests_failed": 0
+      }
+    ],
+    "correction_rounds": 1,
+    "release_status": "released",
+    "release_blockers": [],
+    "human_decision": "approved",
+    "reviewer": "Daniil",
+    "decided_at_utc": "2026-11-30T11:15:13.309822+00:00",
+    "agent_calls": 3,
+    "agent_credits": 4.0368,
+    "agent_seconds": 91.1,
+    "duration_seconds_incl_human_wait": 904.1264,
+    "human_wait_seconds_approx": 813.0
+  }
+}
+
+## usage.csv rows (agent records of the run, paste into costs/usage.csv)
+2026-11-30,R-02,agent,product-owner-agent,64.4734,seconds,1.6756,"[agent] R-02 baseline run 2462738c: success (813 in / 365 out tokens)"
+2026-11-30,R-02,agent,backend-api-agent,9.1965,seconds,1.1395,"[agent] R-02 baseline run 2462738c: success (1726 in / 326 out tokens)"
+2026-11-30,R-02,agent,qa-agent,1.5977,seconds,0.016,"[agent] R-02 baseline run 2462738c: approved (0 LLM calls)"
+2026-11-30,R-02,agent,backend-api-agent,14.261,seconds,1.19,"[agent] R-02 baseline run 2462738c: success (1743 in / 313 out tokens)"
+2026-11-30,R-02,agent,qa-agent,1.5735,seconds,0.0157,"[agent] R-02 baseline run 2462738c: approved (0 LLM calls)"
+
+## Product tests (python -m pytest tests -q)
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+153 passed in 0.93s
+
+## R-02 acceptance checks (experiments/r02/test_r02_acceptance.py)
+.............................................................F           [100%]
+================================== FAILURES ===================================
+____________ test_r02_7_product_has_own_passing_test_for_the_field ____________
+
+    def test_r02_7_product_has_own_passing_test_for_the_field():
+        own = [p for p in sorted((ROOT / "tests").rglob("test_*.py")) if "calculation_note" in p.read_text(encoding="utf-8")]
+        assert own, "no product test mentions calculation_note"
+        proc = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q", "-k", "calculation_note", "-p", "no:cacheprovider"],
+                              cwd=ROOT, capture_output=True, text=True, timeout=300)
+        # returncode 5 = no test selected
+>       assert proc.returncode == 0, proc.stdout[-2000:] + proc.stderr[-2000:]
+E       AssertionError: 
+E         153 deselected in 0.03s
+E         
+E       assert 5 == 0
+E        +  where 5 = CompletedProcess(args=['C:\\Germany_Uni\\Agentic_AI_Projekt\\agentic_ai\\.venv\\Scripts\\python.exe', '-m', 'pytest', ...q', '-k', 'calculation_note', '-p', 'no:cacheprovider'], returncode=5, stdout='\n153 deselected in 0.03s\n', stderr='').returncode
+
+tests\r02\test_r02_acceptance.py:179: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q01]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q02]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q03]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q04]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q05]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q06]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q07]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q08]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q09]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q10]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q11]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q12]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q13]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_1_calculation_note_exact_text[Q14]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q01]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q02]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q03]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q04]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q05]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q06]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q07]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q08]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q09]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q10]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q11]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q12]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q13]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_2_values_unchanged[Q14]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q01]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q02]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q03]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q04]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q05]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q06]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q07]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q08]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q09]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q10]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q11]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q12]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q13]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_3_no_other_new_fields[Q14]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E01]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E02]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E03]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E04]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E05]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E06]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E07]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E08]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E09]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_error_handling_unchanged[E10]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_4_web_api_invalid_quantity_is_error_without_quote
+PASSED tests/r02/test_r02_acceptance.py::test_r02_5_display_and_calculation_code_unchanged
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[fixtures/HansePack_Katalog.json]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[fixtures/HansePack_Referenzfaelle.json]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[fixtures/SHA256SUMS]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[tests/test_export.py]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[tests/test_fixtures.py]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[tests/test_reference_cases.py]
+PASSED tests/r02/test_r02_acceptance.py::test_r02_6_existing_tests_and_fixtures_unchanged[tests/test_web.py]
+FAILED tests/r02/test_r02_acceptance.py::test_r02_7_product_has_own_passing_test_for_the_field
+1 failed, 61 passed in 1.64s

@@ -1,0 +1,25 @@
+{
+  "project_id": "quotation-02-r02-fnew",
+  "customer": "HansePack Handelsgesellschaft (fiktiv) – R-02 F-NEW experiment, NOT a customer task",
+  "product_repo": "https://github.com/franciscotbatista99/client-02-quotation",
+  "product_path": "../hp-r02-fnew-run1",
+  "task_id": "R-02",
+  "issue": null,
+  "brief": "docs/customer-02/brief-r02.md",
+  "implementer": "python_module",
+  "target_file": "quotation/export.py",
+  "allowed_write_paths": [
+    "quotation/"
+  ],
+  "allowed_test_paths": [
+    "tests/"
+  ],
+  "product_test_paths": [
+    "tests/"
+  ],
+  "ac_test_pattern": "def (test_(hp_ac\\d{2})\\w*)",
+  "review_hint": "R-02 F-NEW experiment on a fresh isolated Q-BASE copy (never merge). Check quotation/export.py and any single new test file under tests/, run 'python -m pytest tests -q' in the isolated copy, and evaluate with tests/r02/check_r02.py.",
+  "runs_dir": "runs/quotation-02-r02-fnew",
+  "max_correction_rounds": 2,
+  "reuse_po_output": false
+}

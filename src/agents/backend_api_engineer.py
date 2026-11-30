@@ -168,6 +168,14 @@ class PythonImplementerOutput(BaseModel):
         default="",
         description="Optional notes/assertions (never executed in the Factory).",
     )
+    test_filename: str | None = Field(
+        default=None,
+        description="Optional single new test file path under allowed_test_paths (e.g. tests/test_r02_calculation_note.py).",
+    )
+    test_code: str = Field(
+        default="",
+        description="Optional pytest source code for the single new test file.",
+    )
     notes: str = ""
 
 
@@ -181,6 +189,8 @@ class ImplementationResult(BaseModel):
     status: Literal["success", "needs_clarification", "unparseable", "rejected"]
     target_file: str
     artifact_sha256: str | None = None
+    test_file: str | None = None
+    test_sha256: str | None = None
     entrypoint_name: str | None = None
     notes: str = ""
     error: str | None = None
@@ -306,6 +316,16 @@ def write_python_module(cfg: ProjectConfig, relative_path: str, code: str) -> st
     target.write_text(code.rstrip() + "\n", encoding="utf-8")
     return sha256_file(target)
 
+def write_new_test_file(cfg: ProjectConfig, relative_path: str, test_code: str) -> tuple[str, str]:
+    """TOOL: Write one new pytest file under `cfg.allowed_test_paths` and return (rel_path, sha256)."""
+    if not test_code.strip():
+        raise ValueError("Generated test_code is empty")
+    _validate_ast_safety(test_code, label="generated test code")
+    target = cfg.product_test_file(relative_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(test_code.rstrip() + "\n", encoding="utf-8")
+    rel_written = target.relative_to(cfg.product_path.resolve()).as_posix()
+    return rel_written, sha256_file(target)
 
 # --------------------------------------------------------------------------- #
 # LLM Helpers
@@ -343,20 +363,28 @@ def _prepare_llm(llm: Any) -> Any:
 
 
 def build_implementer_messages(
-    *,
-    brief: str,
-    stub_code: str,
-    target_file: str,
-    stories: list[dict[str, Any]],
-    feedback: str | None,
-    extra_context: str = "",
+        *,
+        brief: str,
+        stub_code: str,
+        target_file: str,
+        stories: list[dict[str, Any]],
+        feedback: str | None,
+        extra_context: str = "",
+        allowed_test_paths: list[str] | None = None,
 ) -> list[Any]:
     parts = [
         "CUSTOMER BRIEF:\n" + brief,
         "USER STORIES FROM PRODUCT OWNER (structured handover):\n"
         + json.dumps(stories, ensure_ascii=False, indent=1),
         f"TARGET FILE ({target_file}) CURRENT STUB:\n```python\n{stub_code}\n```",
-    ]
+        ]
+    if allowed_test_paths:
+        parts.append(
+            "STRUCTURED TEST TASK (F-NEW):\n"
+            f"You may optionally return AT MOST ONE new test file under {allowed_test_paths} "
+            "(filename `test_*.py`, must NOT overwrite or modify any existing test file) via "
+            "`test_filename` and `test_code`. Only use safe stdlib/pytest/product imports."
+        )
     if extra_context:
         parts.append("ADDITIONAL CONTEXT:\n" + extra_context)
     if feedback:
@@ -364,7 +392,6 @@ def build_implementer_messages(
             "FEEDBACK FROM QA / HUMAN REVIEWER - fix exactly these problems:\n" + feedback
         )
     return [SystemMessage(content=BACKEND_IMPLEMENTER_PROMPT), HumanMessage(content="\n\n".join(parts))]
-
 
 # --------------------------------------------------------------------------- #
 # Standalone Factory Tools & Entry Point
@@ -592,6 +619,7 @@ def run_python_implementer(
             stories=stories or [],
             feedback=feedback,
             extra_context="\n\n".join(extra_blocks),
+            allowed_test_paths=cfg.allowed_test_paths,
         )
 
         ctx["calls"] += 1
@@ -614,16 +642,27 @@ def run_python_implementer(
         else:
             try:
                 _validate_python_module(output.code, stub_source=stub_code)
+                written_test_rel: str | None = None
+                written_test_sha: str | None = None
+                if output.test_filename or output.test_code.strip():
+                    if not output.test_filename:
+                        raise ValueError("test_code provided without test_filename")
+                    ctx["tools"].append("write_new_test_file")
+                    written_test_rel, written_test_sha = write_new_test_file(
+                        cfg, output.test_filename, output.test_code
+                    )
                 ctx["tools"].append("write_python_module")
                 digest = write_python_module(cfg, cfg.target_file, output.code)
                 result = ImplementationResult(
                     status="success",
                     target_file=cfg.target_file,
                     artifact_sha256=digest,
+                    test_file=written_test_rel,
+                    test_sha256=written_test_sha,
                     entrypoint_name=output.entrypoint_name,
                     notes=output.notes,
                 )
-            except (ValueError, SyntaxError, PermissionError) as exc:
+            except (ValueError, SyntaxError, PermissionError, FileExistsError) as exc:
                 result = ImplementationResult(
                     status="rejected",
                     target_file=cfg.target_file,

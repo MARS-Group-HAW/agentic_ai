@@ -36,6 +36,10 @@ class ProjectConfig(BaseModel):
     )
     target_file: str = "site/index.html"
     allowed_write_paths: list[str] = Field(default_factory=lambda: ["site/"], min_length=1)
+    allowed_test_paths: list[str] = Field(
+        default_factory=list,
+        description="Optional write paths for new test files only (e.g. ['tests/'])",
+    )
     product_test_paths: list[str] = Field(default_factory=lambda: ["tests"], min_length=1)
     ac_test_pattern: str | None = Field(
         default=None,
@@ -49,14 +53,14 @@ class ProjectConfig(BaseModel):
     max_correction_rounds: int = Field(default=2, ge=0, le=2)
     reuse_po_output: bool = Field(default=True, description="F-NEW: reuse PO result if brief/prompt/model unchanged")
 
-    @field_validator("allowed_write_paths")
+    @field_validator("allowed_write_paths", "allowed_test_paths")
     @classmethod
     def _normalise_dirs(cls, value: list[str]) -> list[str]:
         out = []
         for item in value:
             item = item.strip().strip("/")
             if not item or ".." in Path(item).parts or Path(item).is_absolute():
-                raise ValueError(f"Invalid allowed write path: {item!r}")
+                raise ValueError(f"Invalid allowed path: {item!r}")
             out.append(item + "/")
         return out
 
@@ -72,6 +76,26 @@ class ProjectConfig(BaseModel):
             raise PermissionError(
                 f"Path {relative_path!r} is outside the allowed product area {self.allowed_write_paths}"
             )
+        return target
+
+    def product_test_file(self, relative_path: str) -> Path:
+        """Resolve a new test file under `allowed_test_paths`; never overwrite existing tests."""
+        if not self.allowed_test_paths:
+            raise PermissionError("New test files are not enabled for this project (allowed_test_paths is empty)")
+        root = self.product_path.resolve()
+        target = (root / relative_path).resolve()
+        try:
+            rel = target.relative_to(root).as_posix()
+        except ValueError as exc:
+            raise PermissionError(f"Test path escapes the product checkout: {relative_path}") from exc
+        if not any(rel.startswith(prefix) for prefix in self.allowed_test_paths):
+            raise PermissionError(
+                f"Test path {relative_path!r} is outside allowed_test_paths {self.allowed_test_paths}"
+            )
+        if not (target.name.startswith("test_") and target.suffix == ".py"):
+            raise ValueError(f"Test filename must match 'test_*.py', got {target.name!r}")
+        if target.exists():
+            raise FileExistsError(f"Refusing to overwrite existing test file: {relative_path}")
         return target
 
 

@@ -1,0 +1,17 @@
+{
+  "task_id": "R-02",
+  "verdict": "approved",
+  "summary": "All tests passed (153 passed, 0 skipped).",
+  "findings": [],
+  "test_run": {
+    "exit_code": 0,
+    "passed": 153,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_tests": [],
+    "timed_out": false,
+    "output_tail": "........................................................................ [ 47%]\n........................................................................ [ 94%]\n.........                                                                [100%]\n153 passed in 0.80s\n"
+  },
+  "requires_human_approval": true
+}
