@@ -1,0 +1,17 @@
+{
+  "project_id": "quotation-02-t8",
+  "customer": "HansePack Handelsgesellschaft (fiktiv)",
+  "product_repo": "https://github.com/franciscotbatista99/client-02-quotation",
+  "product_path": "../client-02-quotation",
+  "task_id": "CUST-002",
+  "issue": "https://github.com/franciscotbatista99/client-02-quotation/issues/8",
+  "brief": "docs/customer-02/brief-t8.md",
+  "implementer": "python_module",
+  "target_file": "quotation/pricing.py",
+  "allowed_write_paths": ["quotation/"],
+  "product_test_paths": ["tests/"],
+  "ac_test_pattern": "def (test_(hp_ac\\d{2})\\w*)",
+  "review_hint": "CR-02 / HP-V2. Diff of quotation/pricing.py may only change shipping (1500 cent below 40000 cent goods net after discount, 0 from exactly 40000) and the rule version (label, default and accepted value HP-V2); lines, discounts, rounding, validation E01-E10 and CLI otherwise unchanged. Run 'python -m pytest tests -q' in client-02-quotation: all green (before the run 138 failed / 58 passed). Explain at the gate: Q06 goods 45000 after 10 % discount -> shipping 0, total 45000; Q09 list 40000 but goods 36000 -> 1500, total 37500; Q10 exactly 40000 -> 0, total 40000; Q11 38750 -> 1500, total 40250. UI: HP-BOX 50 + HP-TAPE 10 (Q12) -> total 17375, downloaded JSON = display, rule_version HP-V2, net notice visible.",
+  "runs_dir": "runs/quotation-02-t8",
+  "max_correction_rounds": 2
+}
