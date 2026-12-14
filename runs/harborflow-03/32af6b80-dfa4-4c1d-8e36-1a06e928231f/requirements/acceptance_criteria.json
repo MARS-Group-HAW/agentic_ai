@@ -1,0 +1,34 @@
+{
+  "US1": [
+    {
+      "description": "parse_utc_timestamp returns datetime with timezone.utc for valid strings"
+    },
+    {
+      "description": "Invalid strings raise ValueError"
+    }
+  ],
+  "US2": [
+    {
+      "description": "validate_order_record returns (True, None) for valid orders"
+    },
+    {
+      "description": "Invalid records return specific error codes"
+    }
+  ],
+  "US3": [
+    {
+      "description": "validate_event_record returns (True, None) for valid events"
+    },
+    {
+      "description": "Invalid events return specific error codes"
+    }
+  ],
+  "US4": [
+    {
+      "description": "compute_order_state uses max(event_time, event_id) for effective event"
+    },
+    {
+      "description": "No events default to PLANNED status and planned_delivery_at"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "run_id": "32af6b80-dfa4-4c1d-8e36-1a06e928231f",
+  "workflow_id": "32af6b80-dfa4-4c1d-8e36-1a06e928231f",
+  "project_id": "harborflow-03",
+  "customer": "HarborFlow Logistics (fiktiv)",
+  "customer_task_id": "CUST-003",
+  "issue": "https://github.com/franciscotbatista99/client-03-harborflow/issues/1",
+  "product_repo": "https://github.com/franciscotbatista99/client-03-harborflow",
+  "product_path": "C:\\Users\\Utilizador\\client-03-harborflow",
+  "factory_input_commit": "54e6915e04fdc4daf7b9cbb64f277a6db8e90e5b",
+  "factory_dirty_at_start": false,
+  "product_input_commit": "47d77afb4f7a4b02fa5e4c011522df036acc94d4",
+  "product_dirty_at_start": false,
+  "product_result_commit": null,
+  "llm_provider": "ollama",
+  "llm_model": "qwen3:4b",
+  "llm_settings": {
+    "temperature": 0.0,
+    "json_mode": true,
+    "reasoning": false,
+    "max_output_tokens_implementer": 3072
+  },
+  "mode": "full",
+  "implementer_mode": "python_module",
+  "po_cache": {
+    "enabled": true,
+    "hit": false,
+    "key": "fb95ad534f91ad50630b2661b36e90dbf6b1b17ecb811524c4b7e5c096186420",
+    "cache_file": "state\\po-cache\\harborflow-03\\fb95ad534f91ad50630b2661b36e90dbf6b1b17ecb811524c4b7e5c096186420.json",
+    "stored": true
+  },
+  "agents": [
+    "product-owner-agent",
+    "backend-api-agent",
+    "qa-agent"
+  ],
+  "steps": [
+    "requirements",
+    "implementation",
+    "human_gate"
+  ],
+  "correction_rounds": 0,
+  "max_correction_rounds": 2,
+  "history": [],
+  "errors": [],
+  "target_file": "harborflow/rules.py",
+  "allowed_test_paths": [],
+  "final_artifact_sha256": null,
+  "generated_test_file": null,
+  "generated_test_sha256": null,
+  "criteria_product_check": {},
+  "release_status": "not_released",
+  "release_blockers": [
+    "human decision: escalate_to_human",
+    "implementation status: rejected",
+    "product check not green: verdict=None, failed=None, errors=None, tests=[]"
+  ],
+  "agent_recommendation": "escalate_to_human",
+  "human_decision": "escalate_to_human",
+  "reviewer": "Daniil",
+  "decided_at_utc": "2026-12-14T11:58:39.185448+00:00",
+  "agent_calls": 2,
+  "agent_credits": 4.0986,
+  "token_usage_complete": true,
+  "started_at_utc": "2026-12-14T11:53:37.471973+00:00",
+  "duration_seconds_incl_human_wait": 301.7497,
+  "trace_file": "trace.jsonl",
+  "manual_interventions": []
+}

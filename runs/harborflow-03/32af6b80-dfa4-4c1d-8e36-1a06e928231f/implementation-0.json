@@ -1,0 +1,10 @@
+{
+  "status": "rejected",
+  "target_file": "harborflow/rules.py",
+  "artifact_sha256": null,
+  "test_file": null,
+  "test_sha256": null,
+  "entrypoint_name": null,
+  "notes": "",
+  "error": "Contract violation: missing required function '_is_non_empty_trimmed_str'"
+}

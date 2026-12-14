@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "description": "parse_utc_timestamp must validate and parse UTC timestamp string exactly",
+    "is_met": false
+  },
+  {
+    "id": "R2",
+    "description": "validate_order_record must enforce required fields and valid priorities",
+    "is_met": false
+  },
+  {
+    "id": "R3",
+    "description": "validate_event_record must validate event fields and statuses",
+    "is_met": false
+  },
+  {
+    "id": "R4",
+    "description": "compute_order_state must use latest effective event for status and ETA",
+    "is_met": false
+  }
+]

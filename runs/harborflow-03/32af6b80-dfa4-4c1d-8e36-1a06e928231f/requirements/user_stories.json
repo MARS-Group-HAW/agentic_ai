@@ -1,0 +1,54 @@
+[
+  {
+    "id": "US1",
+    "description": "As a system I want to parse UTC timestamps correctly so that they conform to ISO 8601 format",
+    "acceptance_criteria": [
+      {
+        "description": "parse_utc_timestamp returns datetime with timezone.utc for valid strings"
+      },
+      {
+        "description": "Invalid strings raise ValueError"
+      }
+    ],
+    "backlog_value": 80
+  },
+  {
+    "id": "US2",
+    "description": "As a system I want to validate order records for required fields and priorities",
+    "acceptance_criteria": [
+      {
+        "description": "validate_order_record returns (True, None) for valid orders"
+      },
+      {
+        "description": "Invalid records return specific error codes"
+      }
+    ],
+    "backlog_value": 75
+  },
+  {
+    "id": "US3",
+    "description": "As a system I want to validate event records for statuses and timestamps",
+    "acceptance_criteria": [
+      {
+        "description": "validate_event_record returns (True, None) for valid events"
+      },
+      {
+        "description": "Invalid events return specific error codes"
+      }
+    ],
+    "backlog_value": 70
+  },
+  {
+    "id": "US4",
+    "description": "As a system I want to compute order state using latest effective event",
+    "acceptance_criteria": [
+      {
+        "description": "compute_order_state uses max(event_time, event_id) for effective event"
+      },
+      {
+        "description": "No events default to PLANNED status and planned_delivery_at"
+      }
+    ],
+    "backlog_value": 85
+  }
+]
