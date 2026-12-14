@@ -40,6 +40,10 @@ class ProjectConfig(BaseModel):
         default_factory=list,
         description="Optional write paths for new test files only (e.g. ['tests/'])",
     )
+    product_context_files: list[str] = Field(
+        default_factory=list,
+        description="Optional read-only product-relative files passed as context to the implementer",
+    )
     product_test_paths: list[str] = Field(default_factory=lambda: ["tests"], min_length=1)
     ac_test_pattern: str | None = Field(
         default=None,
@@ -76,6 +80,19 @@ class ProjectConfig(BaseModel):
             raise PermissionError(
                 f"Path {relative_path!r} is outside the allowed product area {self.allowed_write_paths}"
             )
+        return target
+
+    def read_only_product_file(self, relative_path: str) -> Path:
+        """Resolve a product-relative context file without allowing path traversal."""
+        rel_obj = Path(relative_path.strip())
+        if not relative_path.strip() or rel_obj.is_absolute() or ".." in rel_obj.parts:
+            raise PermissionError(f"Invalid product context path: {relative_path!r}")
+        root = self.product_path.resolve()
+        target = (root / rel_obj).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError as exc:
+            raise PermissionError(f"Context path escapes the product checkout: {relative_path}") from exc
         return target
 
     def product_test_file(self, relative_path: str) -> Path:
