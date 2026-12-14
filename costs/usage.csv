@@ -165,3 +165,5 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-12-14,CUST-003,agent,product-owner-agent,34.4832,seconds,1.4110,"[agent] PO run 735703b2 on brief d7d17e2: 1 LLM call, ollama qwen3:4b, 2257 in / 525 out tokens; accepted with residual gaps"
 2026-12-14,CUST-003,human,Francisco,0.8,hours,80.0,"[delivery] S9 analysis, client-03-harborflow repo + collaborators, customer issue #1, Factory brief brief-t9.md, 2 PO runs"
 2026-12-14,CUST-003,human,Francisco,0.25,hours,25.0,"[review] review of PO runs 1+2 (changes requested -> accepted), PR with evidence"
+2026-12-14,CUST-003,human,Rafael,1.0,hours,100.0,"[delivery] setup client-03-harborflow with fixtures/CI, FastAPI skeleton + HF-V1 stub, rules.py (47d77afb), validation & session-09.md"
+2026-12-14,FACTORY-S9,human,Rafael,1.0,hours,100.0,"[factory_dev] backend_api_engineer harborflow/ write-path guard, run 84a2c394 (1c207e3), A3 security check (client-03 only, no client-01/02, note as data)"
