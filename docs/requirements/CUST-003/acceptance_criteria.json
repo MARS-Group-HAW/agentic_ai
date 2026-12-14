@@ -1,0 +1,34 @@
+{
+  "US1": [
+    {
+      "description": "Order records must be validated for required fields, types, and timestamps"
+    },
+    {
+      "description": "Invalid records return zero-based index and error code"
+    }
+  ],
+  "US2": [
+    {
+      "description": "Event records must be validated for status and timestamps"
+    },
+    {
+      "description": "Duplicate events with same key are counted as duplicates"
+    }
+  ],
+  "US3": [
+    {
+      "description": "Effective status is computed from latest event with maximum event_time"
+    },
+    {
+      "description": "No events default to PLANNED status"
+    }
+  ],
+  "US4": [
+    {
+      "description": "Exceptions calculated for delays 30-89 minutes: warning / request_update"
+    },
+    {
+      "description": "Delays ≥90 minutes: critical / notify_customer"
+    }
+  ]
+}

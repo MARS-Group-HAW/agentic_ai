@@ -1,0 +1,34 @@
+{
+  "US1": [
+    {
+      "description": "Orders and events must pass timestamp validation using regex and `datetime.strptime`"
+    },
+    {
+      "description": "Required fields must be present and correctly typed without coercion"
+    }
+  ],
+  "US2": [
+    {
+      "description": "Duplicate records with identical known fields are counted as duplicates"
+    },
+    {
+      "description": "Conflicting duplicates are rejected with `duplicate_conflict`"
+    }
+  ],
+  "US3": [
+    {
+      "description": "Effective event is the latest event with maximum `(event_time, event_id)`"
+    },
+    {
+      "description": "Delay minutes calculated as `max(0, floor(latest_eta - planned_delivery_at))`"
+    }
+  ],
+  "US4": [
+    {
+      "description": "30 ≤ delay ≤ 89 minutes → `warning` with `request_update`"
+    },
+    {
+      "description": "delay ≥ 90 minutes → `critical` with `notify_customer`"
+    }
+  ]
+}

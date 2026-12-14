@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "description": "Validate order records with strict timestamp format and required fields",
+    "is_met": false
+  },
+  {
+    "id": "R2",
+    "description": "Validate event records with status and timestamp constraints",
+    "is_met": false
+  },
+  {
+    "id": "R3",
+    "description": "Handle duplicates and conflicts during import with customer isolation",
+    "is_met": false
+  },
+  {
+    "id": "R4",
+    "description": "Compute effective order state with latest event and exception rules",
+    "is_met": false
+  }
+]
