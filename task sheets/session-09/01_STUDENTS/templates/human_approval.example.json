@@ -1,0 +1,20 @@
+{
+  "task_id": "HF-CHANGE-EXAMPLE",
+  "product_commit": "REPLACE_WITH_EXACT_SHA",
+  "factory_commit": "REPLACE_WITH_EXACT_SHA",
+  "reviewer": "REPLACE_REAL_HUMAN",
+  "reviewed_at": "2027-01-18T13:30:00+01:00",
+  "decision": "no-go",
+  "decision_scope": "technical_team_release",
+  "inspected_checks": [
+    "python -m pytest ...",
+    "independent acceptance (URL or artifact)"
+  ],
+  "unresolved_warnings": [
+    "Example: changed a contract field unexpectedly"
+  ],
+  "rationale": "Example only; replace with observed evidence",
+  "customer_acceptance": "pending",
+  "rollback_to_product_commit": "REPLACE_WITH_LAST_GOOD_SHA",
+  "external_action_executed": false
+}

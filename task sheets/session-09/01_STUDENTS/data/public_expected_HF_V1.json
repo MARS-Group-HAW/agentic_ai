@@ -1,0 +1,617 @@
+{
+  "rule_version": "HF-V1",
+  "by_customer": {
+    "NORD": {
+      "orders": [
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-001",
+          "carrier": "RailBridge Cargo",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T09:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T09:00:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-002",
+          "carrier": "North Route Logistics",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T10:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T10:29:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-003",
+          "carrier": "Seaway Transit",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T11:30:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-004",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hannover",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-18T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T12:44:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-005",
+          "carrier": "North Route Logistics",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T13:45:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-006",
+          "carrier": "Seaway Transit",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T15:29:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-007",
+          "carrier": "RailBridge Cargo",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T16:30:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-008",
+          "carrier": "North Route Logistics",
+          "destination": "Kiel",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-18T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T17:59:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-009",
+          "carrier": "Seaway Transit",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T19:00:00Z"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-010",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T18:00:00Z",
+          "current_status": "DELIVERED",
+          "latest_eta": "2027-01-18T20:40:00Z"
+        }
+      ],
+      "exceptions": [
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-003",
+          "carrier": "Seaway Transit",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T11:30:00Z",
+          "delay_minutes": 30,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-004",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hannover",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-18T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T12:44:00Z",
+          "delay_minutes": 44,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-005",
+          "carrier": "North Route Logistics",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T13:45:00Z",
+          "delay_minutes": 45,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-006",
+          "carrier": "Seaway Transit",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T15:29:00Z",
+          "delay_minutes": 89,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-007",
+          "carrier": "RailBridge Cargo",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T16:30:00Z",
+          "delay_minutes": 90,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-008",
+          "carrier": "North Route Logistics",
+          "destination": "Kiel",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-18T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-18T17:59:00Z",
+          "delay_minutes": 119,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "NORD",
+          "order_id": "HF-NOR-009",
+          "carrier": "Seaway Transit",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-18T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-18T19:00:00Z",
+          "delay_minutes": 120,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        }
+      ]
+    },
+    "ELBE": {
+      "orders": [
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-001",
+          "carrier": "North Route Logistics",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T09:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T09:00:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-002",
+          "carrier": "Seaway Transit",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T10:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T10:29:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-003",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T11:30:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-004",
+          "carrier": "North Route Logistics",
+          "destination": "Bremen",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-19T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T12:44:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-005",
+          "carrier": "Seaway Transit",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T13:45:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-006",
+          "carrier": "RailBridge Cargo",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T15:29:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-007",
+          "carrier": "North Route Logistics",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T16:30:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-008",
+          "carrier": "Seaway Transit",
+          "destination": "Hamburg",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-19T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T17:59:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-009",
+          "carrier": "RailBridge Cargo",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T19:00:00Z"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-010",
+          "carrier": "North Route Logistics",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T18:00:00Z",
+          "current_status": "CANCELLED",
+          "latest_eta": "2027-01-19T20:40:00Z"
+        }
+      ],
+      "exceptions": [
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-003",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T11:30:00Z",
+          "delay_minutes": 30,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-004",
+          "carrier": "North Route Logistics",
+          "destination": "Bremen",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-19T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T12:44:00Z",
+          "delay_minutes": 44,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-005",
+          "carrier": "Seaway Transit",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T13:45:00Z",
+          "delay_minutes": 45,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-006",
+          "carrier": "RailBridge Cargo",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T15:29:00Z",
+          "delay_minutes": 89,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-007",
+          "carrier": "North Route Logistics",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T16:30:00Z",
+          "delay_minutes": 90,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-008",
+          "carrier": "Seaway Transit",
+          "destination": "Hamburg",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-19T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-19T17:59:00Z",
+          "delay_minutes": 119,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "ELBE",
+          "order_id": "HF-ELB-009",
+          "carrier": "RailBridge Cargo",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-19T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-19T19:00:00Z",
+          "delay_minutes": 120,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        }
+      ]
+    },
+    "HANSA": {
+      "orders": [
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-001",
+          "carrier": "Seaway Transit",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T09:00:00Z",
+          "current_status": "PLANNED",
+          "latest_eta": "2027-01-20T09:00:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-002",
+          "carrier": "RailBridge Cargo",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T10:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T10:29:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-003",
+          "carrier": "North Route Logistics",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T11:30:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-004",
+          "carrier": "Seaway Transit",
+          "destination": "Kiel",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-20T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T12:44:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-005",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T13:45:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-006",
+          "carrier": "North Route Logistics",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T15:29:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-007",
+          "carrier": "Seaway Transit",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T16:30:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-008",
+          "carrier": "RailBridge Cargo",
+          "destination": "Luebeck",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-20T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T17:59:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-009",
+          "carrier": "North Route Logistics",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T19:00:00Z"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-010",
+          "carrier": "Seaway Transit",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T18:00:00Z",
+          "current_status": "DELIVERED",
+          "latest_eta": "2027-01-20T20:40:00Z"
+        }
+      ],
+      "exceptions": [
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-003",
+          "carrier": "North Route Logistics",
+          "destination": "Luebeck",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T11:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T11:30:00Z",
+          "delay_minutes": 30,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-004",
+          "carrier": "Seaway Transit",
+          "destination": "Kiel",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-20T12:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T12:44:00Z",
+          "delay_minutes": 44,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-005",
+          "carrier": "RailBridge Cargo",
+          "destination": "Hannover",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T13:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T13:45:00Z",
+          "delay_minutes": 45,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-006",
+          "carrier": "North Route Logistics",
+          "destination": "Hamburg",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T14:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T15:29:00Z",
+          "delay_minutes": 89,
+          "severity": "warning",
+          "proposed_action": "request_update",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-007",
+          "carrier": "Seaway Transit",
+          "destination": "Bremen",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T15:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T16:30:00Z",
+          "delay_minutes": 90,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-008",
+          "carrier": "RailBridge Cargo",
+          "destination": "Luebeck",
+          "priority": "express",
+          "planned_delivery_at": "2027-01-20T16:00:00Z",
+          "current_status": "IN_TRANSIT",
+          "latest_eta": "2027-01-20T17:59:00Z",
+          "delay_minutes": 119,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        },
+        {
+          "customer_id": "HANSA",
+          "order_id": "HF-HAN-009",
+          "carrier": "North Route Logistics",
+          "destination": "Kiel",
+          "priority": "standard",
+          "planned_delivery_at": "2027-01-20T17:00:00Z",
+          "current_status": "DELAYED",
+          "latest_eta": "2027-01-20T19:00:00Z",
+          "delay_minutes": 120,
+          "severity": "critical",
+          "proposed_action": "notify_customer",
+          "rule_version": "HF-V1"
+        }
+      ]
+    }
+  }
+}

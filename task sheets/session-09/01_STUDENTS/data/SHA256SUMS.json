@@ -1,0 +1,26 @@
+{
+  "DATA_DICTIONARY.md": {
+    "sha256": "f74bb71c4bad3ddf59c160b1eb291f096786cf44ecae07f9442d982c038c111d",
+    "bytes": 2437
+  },
+  "carrier_events.jsonl": {
+    "sha256": "1f51c918048f3d6d325c95038a8a406d0731830f6384868c7a5bec3bb9159d68",
+    "bytes": 7242
+  },
+  "customers.json": {
+    "sha256": "bb65c434d3f994eefc4f84c4df145c932658fcf94bde91a877d3298a7d3dfec2",
+    "bytes": 222
+  },
+  "harborflow_orders.csv": {
+    "sha256": "89d18e30b5152bf77b256c9058ab7c2d5b484f8fd3c15d8f935f9650c6c8ec51",
+    "bytes": 2247
+  },
+  "invalid_events.jsonl": {
+    "sha256": "68202ab0642d36ee2ae0ff4e765d2b30a33ae77b09fdd52e6a8555e5381840d0",
+    "bytes": 1572
+  },
+  "public_expected_HF_V1.json": {
+    "sha256": "b1728322de68239551a77a8459309353f491b62d348aa764b52c1c9eae678536",
+    "bytes": 21014
+  }
+}

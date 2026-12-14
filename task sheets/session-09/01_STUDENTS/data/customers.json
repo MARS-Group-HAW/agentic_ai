@@ -1,0 +1,14 @@
+[
+  {
+    "customer_id": "NORD",
+    "name": "Nordlicht Handel GmbH"
+  },
+  {
+    "customer_id": "ELBE",
+    "name": "Elbwerk Ersatzteile GmbH"
+  },
+  {
+    "customer_id": "HANSA",
+    "name": "Hansa Packmittel OHG"
+  }
+]

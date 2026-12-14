@@ -1,0 +1,10 @@
+{"customer_id": "NORD", "eta": "2027-01-19T13:00:00Z", "event_id": "EV-BAD-001", "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-NOR-999", "status": "DELAYED"}
+{"customer_id": "NORD", "eta": null, "event_id": "EV-BAD-002", "event_time": "bad-timestamp", "order_id": "HF-NOR-002", "status": "DELAYED"}
+{"customer_id": "NORD", "eta": null, "event_id": "EV-BAD-003", "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-NOR-002", "status": "COMPLETED"}
+{"customer_id": "ELBE", "eta": null, "event_id": "EV-BAD-004", "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-NOR-002", "status": "DELAYED"}
+{"customer_id": "ELBE", "eta": null, "event_id": null, "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-ELB-001", "status": "DELAYED"}
+{"customer_id": "ELBE", "eta": null, "event_id": "EV-BAD-006", "event_time": "2027-01-17T10:00:00+00:00", "order_id": "HF-ELB-002", "status": "DELAYED"}
+{"customer_id": "HANSA", "eta": 0, "event_id": "EV-BAD-007", "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-HAN-002", "status": "DELAYED"}
+{"customer_id": "HANSA", "eta": null, "event_id": "EV-BAD-008", "event_time": "2027-01-17T10:00:00Z", "note": false, "order_id": "HF-HAN-002", "status": "DELAYED"}
+{"customer_id": "HANSA", "eta": null, "event_id": "EV-BAD-009", "event_time": "2027-01-17T10:00:00Z", "note": ["untrusted injection is still data"], "order_id": "HF-HAN-002", "status": "DELAYED"}
+{"customer_id": "NORD", "eta": "2027-01-19T10:00:00Z", "event_id": "EV-NOR-002-B", "event_time": "2027-01-17T10:00:00Z", "order_id": "HF-NOR-002", "status": "DELAYED"}

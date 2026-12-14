@@ -1,0 +1,47 @@
+{
+  "experiment_id": "CR03-FACTORY-ONE-CHANGE",
+  "customer_task": "CR-03",
+  "product_base_tag": "Q-BASE-HF",
+  "product_base_sha": "REPLACE",
+  "factory_base_tag": "F-BASE-HF",
+  "factory_base_sha": "REPLACE",
+  "factory_new_sha": "REPLACE",
+  "intervention": "ONE_SPECIFIC_CHANGE",
+  "constant_conditions": {
+    "provider": "ollama_or_icc",
+    "model": "REPLACE",
+    "temperature": "REPLACE",
+    "input_task_sha": "REPLACE",
+    "tests_sha": "REPLACE"
+  },
+  "runs": [
+    {
+      "variant": "F-BASE",
+      "run_id": "REPLACE",
+      "product_output_sha": "REPLACE",
+      "quality_passed": null,
+      "quality_total": null,
+      "human_review_minutes": null,
+      "human_rework_minutes": null,
+      "known_credits": null,
+      "unknown_costs": []
+    },
+    {
+      "variant": "F-NEW",
+      "run_id": "REPLACE",
+      "product_output_sha": "REPLACE",
+      "quality_passed": null,
+      "quality_total": null,
+      "human_review_minutes": null,
+      "human_rework_minutes": null,
+      "known_credits": null,
+      "unknown_costs": []
+    }
+  ],
+  "factory_development_credits": null,
+  "decision": "retain|adapt|revert|unknown",
+  "limitations": [
+    "At least one comparison pair; no broad causal claim"
+  ],
+  "customer_release_unchanged_by_experiment": true
+}

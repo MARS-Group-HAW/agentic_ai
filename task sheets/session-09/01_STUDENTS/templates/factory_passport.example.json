@@ -1,0 +1,64 @@
+{
+  "team": "REPLACE_TEAM_NAME",
+  "factory_repository": "REPLACE_URL",
+  "factory_start_commit": "REPLACE_STARTER_SHA",
+  "factory_final_commit": "REPLACE_FINAL_SHA",
+  "products": [
+    {
+      "customer": "Nordwerk",
+      "repository": "REPLACE_URL",
+      "release_commit": null,
+      "accepted": null
+    },
+    {
+      "customer": "HansePack",
+      "repository": "REPLACE_URL",
+      "release_commit": null,
+      "accepted": null
+    },
+    {
+      "customer": "HarborFlow",
+      "repository": "REPLACE_URL",
+      "release_commit": null,
+      "accepted": null
+    }
+  ],
+  "evidence": {
+    "real_agent_runs": null,
+    "independent_tests_passed": null,
+    "faults_blocked": null,
+    "human_approvals_recorded": null,
+    "ci_runs_total": null,
+    "known_credits_total": null,
+    "unknown_cost_items": null,
+    "factory_interventions_tested": null
+  },
+  "capability_growth": [
+    {
+      "at_start": "Single reference agent and starter workflows",
+      "at_end": "REPLACE_WITH_OBSERVED_CAPABILITY",
+      "proof": "REPLACE_COMMIT_OR_TRACE"
+    },
+    {
+      "at_start": "Basic test setup",
+      "at_end": "REPLACE_WITH_OBSERVED_GATE",
+      "proof": "REPLACE_COMMIT_OR_TEST"
+    },
+    {
+      "at_start": "Uncalibrated agent/human costs",
+      "at_end": "REPLACE_WITH_OBSERVED_COST_PROCESS",
+      "proof": "REPLACE_LEDGER_OR_AUDIT"
+    }
+  ],
+  "challenge": {
+    "brief_id": null,
+    "candidate_commit": null,
+    "passed": null,
+    "total": null,
+    "human_decision": null,
+    "rollback_commit": null
+  },
+  "readiness_statement": "REPLACE_WITH_MAX_200_WORDS: would you trust this Factory for a real client, with what boundaries and why?",
+  "material_remaining_risk": "REPLACE_ONE_REAL_LIMITATION",
+  "evidence_index": "REPLACE_URL_TO_evidence/session-12.md"
+}

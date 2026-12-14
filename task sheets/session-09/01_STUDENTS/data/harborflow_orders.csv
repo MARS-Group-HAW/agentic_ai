@@ -1,0 +1,31 @@
+customer_id,order_id,carrier,destination,priority,planned_delivery_at
+NORD,HF-NOR-001,RailBridge Cargo,Bremen,standard,2027-01-18T09:00:00Z
+NORD,HF-NOR-002,North Route Logistics,Luebeck,standard,2027-01-18T10:00:00Z
+NORD,HF-NOR-003,Seaway Transit,Kiel,standard,2027-01-18T11:00:00Z
+NORD,HF-NOR-004,RailBridge Cargo,Hannover,express,2027-01-18T12:00:00Z
+NORD,HF-NOR-005,North Route Logistics,Hamburg,standard,2027-01-18T13:00:00Z
+NORD,HF-NOR-006,Seaway Transit,Bremen,standard,2027-01-18T14:00:00Z
+NORD,HF-NOR-007,RailBridge Cargo,Luebeck,standard,2027-01-18T15:00:00Z
+NORD,HF-NOR-008,North Route Logistics,Kiel,express,2027-01-18T16:00:00Z
+NORD,HF-NOR-009,Seaway Transit,Hannover,standard,2027-01-18T17:00:00Z
+NORD,HF-NOR-010,RailBridge Cargo,Hamburg,standard,2027-01-18T18:00:00Z
+ELBE,HF-ELB-001,North Route Logistics,Kiel,standard,2027-01-19T09:00:00Z
+ELBE,HF-ELB-002,Seaway Transit,Hannover,standard,2027-01-19T10:00:00Z
+ELBE,HF-ELB-003,RailBridge Cargo,Hamburg,standard,2027-01-19T11:00:00Z
+ELBE,HF-ELB-004,North Route Logistics,Bremen,express,2027-01-19T12:00:00Z
+ELBE,HF-ELB-005,Seaway Transit,Luebeck,standard,2027-01-19T13:00:00Z
+ELBE,HF-ELB-006,RailBridge Cargo,Kiel,standard,2027-01-19T14:00:00Z
+ELBE,HF-ELB-007,North Route Logistics,Hannover,standard,2027-01-19T15:00:00Z
+ELBE,HF-ELB-008,Seaway Transit,Hamburg,express,2027-01-19T16:00:00Z
+ELBE,HF-ELB-009,RailBridge Cargo,Bremen,standard,2027-01-19T17:00:00Z
+ELBE,HF-ELB-010,North Route Logistics,Luebeck,standard,2027-01-19T18:00:00Z
+HANSA,HF-HAN-001,Seaway Transit,Hamburg,standard,2027-01-20T09:00:00Z
+HANSA,HF-HAN-002,RailBridge Cargo,Bremen,standard,2027-01-20T10:00:00Z
+HANSA,HF-HAN-003,North Route Logistics,Luebeck,standard,2027-01-20T11:00:00Z
+HANSA,HF-HAN-004,Seaway Transit,Kiel,express,2027-01-20T12:00:00Z
+HANSA,HF-HAN-005,RailBridge Cargo,Hannover,standard,2027-01-20T13:00:00Z
+HANSA,HF-HAN-006,North Route Logistics,Hamburg,standard,2027-01-20T14:00:00Z
+HANSA,HF-HAN-007,Seaway Transit,Bremen,standard,2027-01-20T15:00:00Z
+HANSA,HF-HAN-008,RailBridge Cargo,Luebeck,express,2027-01-20T16:00:00Z
+HANSA,HF-HAN-009,North Route Logistics,Kiel,standard,2027-01-20T17:00:00Z
+HANSA,HF-HAN-010,Seaway Transit,Hannover,standard,2027-01-20T18:00:00Z

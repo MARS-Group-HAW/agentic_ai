@@ -217,6 +217,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# macOS specific
+.DS_Store
+
+
 # Generated agent logs; commit selected, sanitized evidence separately.
 logs/*.jsonl
 

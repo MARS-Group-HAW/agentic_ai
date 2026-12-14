@@ -1,0 +1,4 @@
+date,session,customer_id,task_id,category,actor_type,actor,activity,quantity,unit,credits,run_id,commit_sha,notes
+2027-01-01,09,client-03,HF-EXAMPLE-001,customer_delivery,human,REPLACE_REAL_PERSON,implementation,0.5,hours,50.0,,REPLACE,Example only delete before use
+2027-01-01,09,client-03,HF-EXAMPLE-001,customer_delivery,agent,backend_agent,llm_call,1,call,unknown,REPLACE,REPLACE,Estimate actual duration tokens then calculate
+2027-01-01,09,client-03,HF-EXAMPLE-001,ci,github_actions,ci_workflow_run,1,run,1.0,REPLACE_RUN_ID,REPLACE,One credit per actual run including failure
