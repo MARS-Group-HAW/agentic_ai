@@ -1,0 +1,17 @@
+{
+  "project_id": "harborflow-03",
+  "customer": "HarborFlow Logistics (fiktiv)",
+  "product_repo": "https://github.com/franciscotbatista99/client-03-harborflow",
+  "product_path": "../client-03-harborflow",
+  "task_id": "CUST-003",
+  "issue": "https://github.com/franciscotbatista99/client-03-harborflow/issues/1",
+  "brief": "docs/customer-03/brief-t9.md",
+  "implementer": "python_module",
+  "target_file": "harborflow/rules.py",
+  "allowed_write_paths": ["harborflow/"],
+  "product_test_paths": ["tests/"],
+  "ac_test_pattern": "def (test_(hf_ac\\d{2})\\w*)",
+  "review_hint": "HarborFlow HF-V1 vertical slice. Diff of harborflow/rules.py must implement deterministic HF-V1 order/event rules using datetime (no os/sys/pathlib/LLM/network). Run 'python -m pytest tests -q' in client-03-harborflow. Verify boundary cases from data/public_expected_HF_V1.json: NOR-002 (29 min -> no exception), NOR-003 (30 min -> warning / request_update), NOR-006 (89 min -> warning / request_update), NOR-007 (90 min -> critical / notify_customer), out-of-order older event handling, and cross-customer unknown_order isolation.",
+  "runs_dir": "runs/harborflow-03",
+  "max_correction_rounds": 2
+}

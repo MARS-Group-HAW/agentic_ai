@@ -4,7 +4,7 @@ Responsibilities:
 - Reads FastAPI application files (Tool: scan_api_endpoints).
 - Analyzes API contracts and endpoints deterministically.
 - Implements deterministic Python modules inside customer product checkouts
-  under quotation/ via EventAI's provider factory (Tool: write_python_module).
+  inside cfg.allowed_write_paths / via EventAI's provider factory (Tool: write_python_module).
 - Outputs structured API route reports and verified Python artifacts.
 """
 
@@ -132,7 +132,7 @@ UNIVERSAL BACKEND ENGINEERING RULES:
 1. Write clean, self-contained Python 3.10+ code with full type annotations and docstrings.
 2. Preserve all existing public classes, exceptions, and function signatures from the target stub file exactly.
 3. All business logic must be 100% deterministic. Never generate code that calls an LLM, external API, network socket, filesystem writer, or random generator at runtime.
-4. Only import from safe Python standard library modules (such as `decimal`, `math`, `typing`, `dataclasses`, `collections`) or the product's own modules documented in the stub (such as `quotation.catalog`). Never import Factory (`src.*`), LLM SDKs, `os`, `sys`, `subprocess`, or networking packages.
+4. Only import from safe Python standard library modules (such as `decimal`, `math`, `typing`, `dataclasses`, `collections`) or the product's own modules documented in the stub (such as the product's own domain/catalog modules documented in the stub). Never import Factory (`src.*`), LLM SDKs, `os`, `sys`, `subprocess`, or networking packages.
 5. When implementing pricing, quantities, discounts, shipping, taxes, or financial calculations:
    - Follow the money representation specified in the stub/brief (e.g., integer cents or `decimal.Decimal`—never `float`).
    - Enforce strict guard clauses at the start of functions to reject invalid inputs (such as `quantity <= 0`, empty item lists, or unknown SKUs) by raising the stub's domain error class (e.g., `QuoteError` / `ValueError`).
@@ -291,18 +291,12 @@ def sha256_file(path: Path) -> str:
 
 
 def _product_target(cfg: ProjectConfig, relative_path: str) -> Path:
-    """Resolve a product-relative path via `cfg.product_file` and enforce `quotation/`."""
-    target = cfg.product_file(relative_path)
-    rel = target.relative_to(cfg.product_path.resolve()).as_posix()
-    if not rel.startswith("quotation/"):
-        raise PermissionError(
-            f"Python implementer may only write inside 'quotation/', got {relative_path!r}"
-        )
-    return target
+    """Resolve a product-relative path via `cfg.product_file` (enforces `cfg.allowed_write_paths`)."""
+    return cfg.product_file(relative_path)
 
 
 def read_product_file(cfg: ProjectConfig, relative_path: str) -> str:
-    """TOOL: Read a UTF-8 file from the allowed `quotation/` area of the product checkout."""
+    """TOOL: Read a UTF-8 file from the project's `allowed_write_paths` area."""
     target = _product_target(cfg, relative_path)
     if not target.is_file():
         raise FileNotFoundError(f"Product file not found: {relative_path}")
@@ -310,7 +304,7 @@ def read_product_file(cfg: ProjectConfig, relative_path: str) -> str:
 
 
 def write_python_module(cfg: ProjectConfig, relative_path: str, code: str) -> str:
-    """TOOL: Write validated Python code into `quotation/` and return its sha256."""
+    """TOOL: Write validated Python code into `cfg.allowed_write_paths` and return its sha256."""
     target = _product_target(cfg, relative_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(code.rstrip() + "\n", encoding="utf-8")
@@ -602,11 +596,15 @@ def run_python_implementer(
         brief = brief_path.read_text(encoding="utf-8")
 
         extra_blocks: list[str] = []
-        catalog_path = cfg.product_path / "quotation" / "catalog.py"
-        if catalog_path.is_file():
-            extra_blocks.append(
-                f"### Product module: quotation/catalog.py\n```python\n{catalog_path.read_text(encoding='utf-8')}\n```"
-            )
+        context_rels = list(cfg.product_context_files)
+        if not context_rels and any(p.startswith("quotation/") for p in cfg.allowed_write_paths):
+            context_rels = ["quotation/catalog.py"]
+        for rel_ctx in context_rels:
+            ctx_target = cfg.read_only_product_file(rel_ctx)
+            if ctx_target.is_file():
+                extra_blocks.append(
+                    f"### Product module: {rel_ctx}\n```python\n{ctx_target.read_text(encoding='utf-8')}\n```"
+                )
         for extra_file in task.input_files[1:]:
             extra_target = _resolve_repo_path(extra_file)
             extra_blocks.append(f"### File: {extra_file}\n```\n{extra_target.read_text(encoding='utf-8')}\n```")
