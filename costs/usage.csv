@@ -175,4 +175,4 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-12-14,CUST-003,agent,customer-workflow,166.4711,seconds,2.7191,"[agent] run f4877a0f (full): PO 1 LLM call (1592 in / 564 out tokens, qwen3:4b); backend PermissionError (quotation/ only), 0 calls; not_released"
 2026-12-14,CUST-003,agent,customer-workflow,0.0586,seconds,0.0006,"[agent] run f297facd: PO cache hit, backend PermissionError before any LLM call, 0 LLM calls; not_released"
 2026-12-14,CUST-003,agent,customer-workflow,91.0044,seconds,1.9564,"[agent] run 84a2c394: PO cache hit; backend 1 LLM call (2050 in / 132 out tokens, qwen3:4b), invalid_output (empty code); rules.py then implemented manually (product 47d77af)"
-2026-12-14,CUST-003,agent,qa-agent,2.8008,seconds,0.0280,"[agent] verify-only run 0c81b721 on product 47d77af: 0 LLM calls, released"
+2026-12-14,CUST-003,agent,qa-agent,2.8008,seconds,0.0280,"[agent] verify-only run 0c81b721 on product 47d77af: 0 LLM calls, released"2026-12-14,CUST-003,human,Fatih,0.3,hours,30.0,"[delivery] final regression on product c52d93c (63 passed) + Factory c40945c (94 passed) + public smoke test (2 passed), PR #87"
