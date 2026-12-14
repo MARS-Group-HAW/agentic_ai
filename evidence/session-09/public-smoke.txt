@@ -1,0 +1,2 @@
+Public smoke test (03_TOOLS/public_blackbox) – Fatih – 2026-12-14 13:17 – product commit c52d93c, fresh in-memory DB, port 8040
+2 passed in 0.03s
