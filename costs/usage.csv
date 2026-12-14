@@ -161,3 +161,7 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-11-30,CUST-002,human,Caitlin,0.1,hours,10.0,"[review] manually tested the web ui and json for the HP-V2 website"
 2026-11-30,CUST-002,human,Francisco,0.2,hours,20.0,"[delivery] S6-S8 cost reconciliation in session-08.md, answer to question 3 (Factory investment for a third customer)"
 2026-11-30,CUST-002,human,Francisco,0.75,hours,75.0,"[delivery] S6-S8 cost reconciliation, Q3 answer, customer demo HP-V2"
+2026-12-14,CUST-003,agent,product-owner-agent,39.6767,seconds,1.4576,"[agent] PO run d100a9d7 on brief ad1a94a: 1 LLM call, ollama qwen3:4b, 1877 in / 582 out tokens; changes requested (missing HF-AC06)"
+2026-12-14,CUST-003,agent,product-owner-agent,34.4832,seconds,1.4110,"[agent] PO run 735703b2 on brief d7d17e2: 1 LLM call, ollama qwen3:4b, 2257 in / 525 out tokens; accepted with residual gaps"
+2026-12-14,CUST-003,human,Francisco,0.8,hours,80.0,"[delivery] S9 analysis, client-03-harborflow repo + collaborators, customer issue #1, Factory brief brief-t9.md, 2 PO runs"
+2026-12-14,CUST-003,human,Francisco,0.25,hours,25.0,"[review] review of PO runs 1+2 (changes requested -> accepted), PR with evidence"
