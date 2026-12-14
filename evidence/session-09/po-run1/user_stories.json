@@ -1,0 +1,54 @@
+[
+  {
+    "id": "US1",
+    "description": "As a HarborFlow system I want to validate orders and events against business rules so that data integrity is maintained",
+    "acceptance_criteria": [
+      {
+        "description": "Orders and events must pass timestamp validation using regex and `datetime.strptime`"
+      },
+      {
+        "description": "Required fields must be present and correctly typed without coercion"
+      }
+    ],
+    "backlog_value": 85
+  },
+  {
+    "id": "US2",
+    "description": "As a HarborFlow system I want to handle duplicate records and resolve conflicts so that data consistency is preserved",
+    "acceptance_criteria": [
+      {
+        "description": "Duplicate records with identical known fields are counted as duplicates"
+      },
+      {
+        "description": "Conflicting duplicates are rejected with `duplicate_conflict`"
+      }
+    ],
+    "backlog_value": 80
+  },
+  {
+    "id": "US3",
+    "description": "As a HarborFlow system I want to compute effective order states with latest events and delay metrics so that exceptions can be generated",
+    "acceptance_criteria": [
+      {
+        "description": "Effective event is the latest event with maximum `(event_time, event_id)`"
+      },
+      {
+        "description": "Delay minutes calculated as `max(0, floor(latest_eta - planned_delivery_at))`"
+      }
+    ],
+    "backlog_value": 85
+  },
+  {
+    "id": "US4",
+    "description": "As a HarborFlow system I want to generate exceptions for orders based on delay thresholds so that critical issues are flagged",
+    "acceptance_criteria": [
+      {
+        "description": "30 ≤ delay ≤ 89 minutes → `warning` with `request_update`"
+      },
+      {
+        "description": "delay ≥ 90 minutes → `critical` with `notify_customer`"
+      }
+    ],
+    "backlog_value": 80
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "US1",
+    "description": "As a HarborFlow customer I want to import orders with validation so that invalid records are rejected with specific error codes",
+    "acceptance_criteria": [
+      {
+        "description": "Order records must be validated for required fields, types, and timestamps"
+      },
+      {
+        "description": "Invalid records return zero-based index and error code"
+      }
+    ],
+    "backlog_value": 80
+  },
+  {
+    "id": "US2",
+    "description": "As a HarborFlow customer I want to import events with validation so that duplicate events are handled correctly",
+    "acceptance_criteria": [
+      {
+        "description": "Event records must be validated for status and timestamps"
+      },
+      {
+        "description": "Duplicate events with same key are counted as duplicates"
+      }
+    ],
+    "backlog_value": 75
+  },
+  {
+    "id": "US3",
+    "description": "As a HarborFlow customer I want to see the effective order status so that I can track delivery progress",
+    "acceptance_criteria": [
+      {
+        "description": "Effective status is computed from latest event with maximum event_time"
+      },
+      {
+        "description": "No events default to PLANNED status"
+      }
+    ],
+    "backlog_value": 85
+  },
+  {
+    "id": "US4",
+    "description": "As a HarborFlow customer I want to receive delivery exceptions so that I can take action on delays",
+    "acceptance_criteria": [
+      {
+        "description": "Exceptions calculated for delays 30-89 minutes: warning / request_update"
+      },
+      {
+        "description": "Delays ≥90 minutes: critical / notify_customer"
+      }
+    ],
+    "backlog_value": 80
+  }
+]

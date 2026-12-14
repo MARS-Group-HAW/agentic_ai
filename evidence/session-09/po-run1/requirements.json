@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "description": "Validate timestamps as strict UTC `YYYY-MM-DDTHH:MM:SSZ` using regex and `datetime.strptime`",
+    "is_met": false
+  },
+  {
+    "id": "R2",
+    "description": "Ensure order and event records meet required fields and data types without type coercion",
+    "is_met": false
+  },
+  {
+    "id": "R3",
+    "description": "Handle duplicates by comparing known fields and rejecting conflicting records",
+    "is_met": false
+  },
+  {
+    "id": "R4",
+    "description": "Compute effective state with latest event and calculate delay minutes for exceptions",
+    "is_met": false
+  }
+]
