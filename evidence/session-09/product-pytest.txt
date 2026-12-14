@@ -1,0 +1,6 @@
+Final regression HarborFlow – Fatih – 2026-12-14 13:17
+product commit: c52d93c
+factory commit: c40945c
+note: harborflow/rules.py on this commit was written by a human (47d77af, Rafael), not by an agent run
+--- product: python -m pytest tests -q ---
+63 passed, 1 warning in 0.60s
