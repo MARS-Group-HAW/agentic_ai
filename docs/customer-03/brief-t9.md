@@ -88,3 +88,14 @@ Reference values come only from the customer file `data/public_expected_HF_V1.js
 | EV-BAD-004 | ELBE event for `HF-NOR-002` | `unknown_order`; NORD unchanged | customer isolation |
 
 Open customer question (issue #1, Q1): `latest_eta` when the effective event has `eta: null`. Until answered, the fallback above applies.
+
+## Acceptance criteria for this run (customer issue #1)
+
+Every requirement and user story must name the HF-AC it covers.
+
+- **HF-AC02 – order import and query:** `import_orders` validates every record (`invalid_record`, `invalid_priority`, `invalid_timestamp`) and returns `accepted` / `duplicates` / `rejected` with a zero-based `index`; `order_states` returns only the requested customer's orders, sorted by `order_id`.
+- **HF-AC03 – event import, duplicates, conflicts:** `import_events` validates every record (`invalid_record`, `invalid_status`, `invalid_timestamp`); identical repeats count as `duplicates`; same key with different content is rejected with `duplicate_conflict`; a rejected record never changes the store.
+- **HF-AC04 – effective status:** `current_status` and `latest_eta` come from the event with the maximum `(event_time, event_id)`, independent of import order; without events `PLANNED` and `latest_eta = planned_delivery_at`.
+- **HF-AC05 – HF-V1 exceptions:** 30–89 min `warning` / `request_update`; ≥ 90 min `critical` / `notify_customer`; < 30 min none; `DELIVERED` / `CANCELLED` never; `priority` ignored; sorted by `order_id`; `rule_version: "HF-V1"`.
+- **HF-AC06 – negative cases and isolation:** an event whose order does not exist for the **same** customer is rejected with `unknown_order` and changes no customer's data; `note` is kept as literal text and never interpreted.
+- HF-AC01 (separate repository, start without Factory/LLM) is delivered by the team, not by this run.
